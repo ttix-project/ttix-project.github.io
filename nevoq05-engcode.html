@@ -234,15 +234,23 @@
         .btn-primary:active { background: #95d45f; border-color: #95d45f; }
         .btn[hidden] { display: none; }
 
-        .help {
-            margin-top: 30px;
-            color: #a3b4bb;
-            font-size: 15px;
+        .algo { margin-top: 28px; }
+
+        .algo h2 {
+            margin: 0 0 16px;
+            font-size: clamp(20px, 3vw, 24px);
+            line-height: 1.25;
+            letter-spacing: -.02em;
+        }
+
+        .algo p {
+            margin: 0 0 12px;
+            color: #cfdde2;
+            font-size: 16px;
             line-height: 1.65;
         }
 
-        .help p { margin: 0 0 10px; }
-        .help strong { color: #f8f6ef; font-weight: 600; }
+        .algo p:last-child { margin-bottom: 0; }
 
         .meta { margin: 24px 0 0; font-size: 15px; }
 
@@ -319,12 +327,13 @@
             </ol>
         </section>
 
-        <div class="help">
-            <p><strong>Как вычисляется код.</strong> Используются последние 6 символов VIN, обозначенные <code>a b c d e f</code>. Символы берутся в порядке <code>a d c f b e</code>, после второго символа добавляется <code>1</code>, перед последними двумя — <code>0</code> (для Laser Intelligent Edition — <code>1</code>). Результат обрамляется <code>*#</code> и <code>#*</code>.</p>
+        <section class="card algo" aria-labelledby="algo-title">
+            <h2 id="algo-title">Как вычисляется код</h2>
+            <p>Используются последние 6 символов VIN, обозначенные <code>a b c d e f</code>. Символы берутся в порядке <code>a d c f b e</code>, после второго символа добавляется <code>1</code>, перед последними двумя — <code>0</code> (для Laser Intelligent Edition — <code>1</code>). Результат обрамляется <code>*#</code> и <code>#*</code>.</p>
             <p>Пример для Air / Pro / Max / Laser Ultra: <code>097483</code> → <code>047398</code> → <code>0417398</code> → <code>04173098</code> → <code>*#04173098#*</code></p>
             <p>Пример для Laser Intelligent Edition: <code>097483</code> → <code>047398</code> → <code>0417398</code> → <code>04173198</code> → <code>*#04173198#*</code></p>
             <p>Можно вставить весь VIN — используются последние 6 символов. Пробелы и дефисы игнорируются, регистр не важен.</p>
-        </div>
+        </section>
 
         <p class="meta"><a href="https://github.com/saksonovdev/ttix-docs/pull/2">Сведения о тестовом автомобиле ↗</a></p>
     </main>
