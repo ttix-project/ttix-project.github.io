@@ -57,23 +57,65 @@
             font-size: clamp(30px, 6vw, 50px);
             line-height: 1.1;
             letter-spacing: -.04em;
-            margin: 14px 0 16px;
+            margin: 14px 0 28px;
         }
 
-        .lead { margin: 0 0 28px; color: #bdcad0; max-width: 60ch; }
+        .howto { margin-top: 36px; }
 
-        .alert {
-            margin: 0 0 28px;
-            padding: 20px 22px;
+        .howto h2 {
+            margin: 0 0 16px;
+            font-size: clamp(20px, 3vw, 24px);
+            line-height: 1.25;
+            letter-spacing: -.02em;
+        }
+
+        .howto-list {
+            display: grid;
+            gap: 12px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            counter-reset: step;
+        }
+
+        .howto-list > li {
+            position: relative;
+            margin: 0;
+            padding: 16px 18px 16px 56px;
             background: #15221f;
             border: 1px solid #2c4a3c;
             border-left: 4px solid #aeef77;
             border-radius: 8px;
+            color: #cfdde2;
         }
 
-        .alert p { margin: 0 0 12px; color: #cfdde2; }
-        .alert p:last-child { margin-bottom: 0; }
-        .alert strong { color: #f8f6ef; font-weight: 600; }
+        .howto-list > li::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 18px;
+            top: 17px;
+            width: 24px;
+            height: 24px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #aeef77;
+            color: #101519;
+            font: 700 13px/1 Consolas, monospace;
+        }
+
+        .howto-list strong { color: #f8f6ef; font-weight: 600; }
+
+        .howto-list .warn {
+            margin: 10px 0 0;
+            padding-top: 10px;
+            border-top: 1px solid #2c4a3c;
+            color: #d6c7bf;
+            font-size: 15px;
+        }
+
+        .howto-list .warn strong { color: #ffbd68; }
 
         code {
             padding: 1px 5px;
@@ -92,6 +134,8 @@
             border-radius: 10px;
             padding: 24px;
         }
+
+        .card-lead { margin: 0 0 20px; color: #f8f6ef; }
 
         .field { margin-bottom: 18px; }
 
@@ -220,7 +264,6 @@
 
         @media (max-width: 560px) {
             header { margin-bottom: 36px; }
-            .alert { padding: 16px; }
             .card { padding: 18px; }
         }
     </style>
@@ -234,16 +277,9 @@
     <main>
         <small>CHANGAN QIYUAN Q05 EV · B216</small>
         <h1>Код инженерного меню Changan Nevo Q05</h1>
-        <p class="lead">Выберите комплектацию и укажите VIN или последние 6 символов.</p>
-
-        <div class="alert" role="note">
-            <p><strong>Как открыть инженерное меню:</strong> откройте штатное приложение «Телефон» (<code>蓝牙电话</code>), наберите полученный код, например <code>*#04173098#*</code>, и нажмите кнопку вызова. Откроется инженерное меню головного устройства (<code>Debug Menu</code>); интерфейс может быть на китайском языке.</p>
-            <p><strong>Как переключить язык меню на английский:</strong> в разделе <code>设置/SET</code> откройте <code>语言设置 (Language Set)</code> и нажмите <code>English</code>. Переключится только язык инженерного меню.</p>
-            <p><strong>Как включить ADB:</strong> откройте пункт <code>Debug tool (调试工具)</code> и нажмите переключатель <code>Open ADB (打开ADB)</code>. В этом же пункте могут быть <code>Open USB (打开USB)</code> и <code>Memorize ADB (ADB记忆)</code>, а в окне авторизации — <code>Query authentication (认证查询)</code>. Состояния переключателей подписаны <code>开启</code> (включено) и <code>关闭</code> (выключено).</p>
-            <p><strong>Важно:</strong> не набирайте один и тот же код повторно, если он не подошёл. После 10 неверных вводов инженерное меню блокируется — помогает только сброс к заводским настройкам.</p>
-        </div>
 
         <div class="card">
+            <p class="card-lead">Выберите комплектацию и укажите VIN или последние 6 символов.</p>
             <form id="vin-form">
                 <div class="field">
                     <label class="form-label" for="vin-trim">Комплектация</label>
@@ -266,6 +302,22 @@
                 <p id="vin-steps" class="steps"></p>
             </form>
         </div>
+
+        <section class="howto" aria-labelledby="howto-title">
+            <h2 id="howto-title">Как открыть инженерное меню и включить ADB</h2>
+            <ol class="howto-list">
+                <li>
+                    <strong>Откройте инженерное меню.</strong> В штатном приложении «Телефон» (<code>蓝牙电话</code>) наберите полученный код, например <code>*#04173098#*</code>, и нажмите кнопку вызова. Откроется инженерное меню головного устройства (<code>Debug Menu</code>); интерфейс может быть на китайском языке.
+                    <p class="warn"><strong>Важно:</strong> не набирайте один и тот же код повторно, если он не подошёл. После 10 неверных вводов инженерное меню блокируется — помогает только сброс к заводским настройкам.</p>
+                </li>
+                <li>
+                    <strong>Переключите язык меню на английский.</strong> В разделе <code>设置/SET</code> откройте <code>语言设置 (Language Set)</code> и нажмите <code>English</code>. Переключится только язык инженерного меню.
+                </li>
+                <li>
+                    <strong>Включите ADB.</strong> Откройте пункт <code>Debug tool (调试工具)</code> и нажмите переключатель <code>Open ADB (打开ADB)</code>. В этом же пункте могут быть <code>Open USB (打开USB)</code> и <code>Memorize ADB (ADB记忆)</code>, а в окне авторизации — <code>Query authentication (认证查询)</code>. Состояния переключателей подписаны <code>开启</code> (включено) и <code>关闭</code> (выключено).
+                </li>
+            </ol>
+        </section>
 
         <div class="help">
             <p><strong>Как вычисляется код.</strong> Используются последние 6 символов VIN, обозначенные <code>a b c d e f</code>. Символы берутся в порядке <code>a d c f b e</code>, после второго символа добавляется <code>1</code>, перед последними двумя — <code>0</code> (для Laser Intelligent Edition — <code>1</code>). Результат обрамляется <code>*#</code> и <code>#*</code>.</p>
