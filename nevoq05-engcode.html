@@ -168,6 +168,13 @@
 
         .form-control::placeholder { color: #70828b; opacity: 1; }
 
+        .field-hint {
+            margin: 8px 0 0;
+            color: #9fb0b7;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
         .form-control:focus,
         .form-select:focus { border-color: #aeef77; }
 
@@ -302,6 +309,7 @@
                 <div class="field">
                     <label class="form-label" for="vin-input">VIN или последние 6 символов</label>
                     <input id="vin-input" class="form-control" name="vin" type="text" autocomplete="off" spellcheck="false" placeholder="097483" autofocus>
+                    <p class="field-hint">Можно вставить весь VIN — используются последние 6 символов. Пробелы и дефисы игнорируются, регистр не важен.</p>
                 </div>
                 <div class="result-row">
                     <p id="vin-result" class="result" aria-live="polite"></p>
@@ -332,7 +340,6 @@
             <p>Используются последние 6 символов VIN, обозначенные <code>a b c d e f</code>. Символы берутся в порядке <code>a d c f b e</code>, после второго символа добавляется <code>1</code>, перед последними двумя — <code>0</code> (для Laser Intelligent Edition — <code>1</code>). Результат обрамляется <code>*#</code> и <code>#*</code>.</p>
             <p>Пример для Air / Pro / Max / Laser Ultra: <code>097483</code> → <code>047398</code> → <code>0417398</code> → <code>04173098</code> → <code>*#04173098#*</code></p>
             <p>Пример для Laser Intelligent Edition: <code>097483</code> → <code>047398</code> → <code>0417398</code> → <code>04173198</code> → <code>*#04173198#*</code></p>
-            <p>Можно вставить весь VIN — используются последние 6 символов. Пробелы и дефисы игнорируются, регистр не важен.</p>
         </section>
 
         <p class="meta"><a href="https://github.com/saksonovdev/ttix-docs/pull/2">Сведения о тестовом автомобиле ↗</a></p>
