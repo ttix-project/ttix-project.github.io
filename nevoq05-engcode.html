@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-KaQsflr2UdZTrCagx7d6AoPTAkdgf1lWoXVricn6Ui8='; script-src 'sha256-0V6MSWQtWVCcYdUePNW8FKdEzoMLSD2yhOmCmuoOCy4='; img-src data:; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-KaQsflr2UdZTrCagx7d6AoPTAkdgf1lWoXVricn6Ui8='; script-src 'sha256-nneWsV4FNDPyCERww59yVCTIpzVK8fBZxmFvIN9RbCw='; img-src data:; base-uri 'none'; form-action 'none'">
     <meta name="description" content="Код инженерного меню Changan Nevo Q05: выберите комплектацию и укажите VIN или последние 6 символов.">
     <title>Код инженерного меню Changan Nevo Q05 — TTIX</title>
     <link rel="icon" href="data:,">
@@ -411,7 +411,7 @@
             var announceTimer = null;
 
             function engineeringCode(raw, lastDigit) {
-                var clean = raw.replace(/[\s\-\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]/g, '').toUpperCase();
+                var clean = raw.replace(/[\s\-\u058A\u05BE\u1400\u1806\u2010-\u2015\u2E17\u2E1A\u2E3A\u2E3B\u2E40\u2E5D\u2212\u301C\u3030\u30A0\uFE31\uFE32\uFE58\uFE63\uFF0D]/g, '').toUpperCase();
                 if (clean.length < 6) {
                     return { error: 'Нужно минимум 6 символов' };
                 }
