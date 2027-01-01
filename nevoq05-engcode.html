@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-KaQsflr2UdZTrCagx7d6AoPTAkdgf1lWoXVricn6Ui8='; script-src 'sha256-0V6MSWQtWVCcYdUePNW8FKdEzoMLSD2yhOmCmuoOCy4='; img-src data:; base-uri 'none'; form-action 'none'">
     <meta name="description" content="Код инженерного меню Changan Nevo Q05: выберите комплектацию и укажите VIN или последние 6 символов.">
     <title>Код инженерного меню Changan Nevo Q05 — TTIX</title>
     <link rel="icon" href="data:,">
@@ -46,8 +46,9 @@
             outline-offset: 3px;
         }
 
-        small {
+        .eyebrow {
             display: block;
+            margin: 0;
             color: #aeef77;
             font: 14px/1.5 Consolas, monospace;
             letter-spacing: .08em;
@@ -60,14 +61,15 @@
             margin: 14px 0 28px;
         }
 
-        .howto { margin-top: 36px; }
-
-        .howto h2 {
+        .howto h2,
+        .algo h2 {
             margin: 0 0 16px;
             font-size: clamp(20px, 3vw, 24px);
             line-height: 1.25;
             letter-spacing: -.02em;
         }
+
+        .howto { margin-top: 36px; }
 
         .howto-list {
             display: grid;
@@ -175,6 +177,31 @@
             line-height: 1.5;
         }
 
+        .copy-helper {
+            position: fixed;
+            top: 0;
+            left: -9999px;
+            width: 2em;
+            height: 2em;
+            padding: 0;
+            border: 0;
+            outline: none;
+            font-size: 12pt;
+            opacity: 0;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
         .form-control:focus,
         .form-select:focus { border-color: #aeef77; }
 
@@ -226,6 +253,15 @@
             overflow-wrap: anywhere;
         }
 
+        .copy-status {
+            margin: 10px 0 0;
+            color: #cfdde2;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .copy-status:empty { margin: 0; }
+
         .btn {
             display: inline-block;
             padding: 10px 18px;
@@ -243,13 +279,6 @@
 
         .algo { margin-top: 28px; }
 
-        .algo h2 {
-            margin: 0 0 16px;
-            font-size: clamp(20px, 3vw, 24px);
-            line-height: 1.25;
-            letter-spacing: -.02em;
-        }
-
         .algo p {
             margin: 0 0 12px;
             color: #cfdde2;
@@ -258,6 +287,17 @@
         }
 
         .algo p:last-child { margin-bottom: 0; }
+
+        .noscript {
+            margin: 0 0 20px;
+            padding: 12px 16px;
+            background: #2a2118;
+            border: 1px solid #6b4e2a;
+            border-left: 4px solid #ffbd68;
+            border-radius: 8px;
+            color: #ffe3bd;
+            font-size: 15px;
+        }
 
         .meta { margin: 24px 0 0; font-size: 15px; }
 
@@ -290,8 +330,12 @@
     </header>
 
     <main>
-        <small>CHANGAN QIYUAN Q05 EV · B216</small>
+        <small class="eyebrow">CHANGAN QIYUAN Q05 EV · B216</small>
         <h1>Код инженерного меню Changan Nevo Q05</h1>
+
+        <noscript>
+            <p class="noscript">Для расчёта кода нужен включённый JavaScript.</p>
+        </noscript>
 
         <div class="card">
             <p class="card-lead">Выберите комплектацию и укажите VIN или последние 6 символов.</p>
@@ -308,29 +352,31 @@
                 </div>
                 <div class="field">
                     <label class="form-label" for="vin-input">VIN или последние 6 символов</label>
-                    <input id="vin-input" class="form-control" name="vin" type="text" autocomplete="off" spellcheck="false" placeholder="097483" autofocus>
-                    <p class="field-hint">Можно вставить весь VIN — используются последние 6 символов. Пробелы и дефисы игнорируются, регистр не важен.</p>
+                    <input id="vin-input" class="form-control" name="vin" type="text" maxlength="64" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="097483" aria-describedby="vin-hint">
+                    <p id="vin-hint" class="field-hint">Можно вставить весь VIN — используются последние 6 символов. Пробелы и дефисы игнорируются, регистр не важен.</p>
                 </div>
                 <div class="result-row">
-                    <p id="vin-result" class="result" aria-live="polite"></p>
+                    <p id="vin-result" class="result"></p>
                     <button id="vin-copy" class="btn btn-primary" type="button" hidden>Копировать</button>
                 </div>
                 <p id="vin-steps" class="steps"></p>
+                <p id="vin-announce" class="sr-only" role="status"></p>
+                <p id="copy-status" class="copy-status" role="status"></p>
             </form>
         </div>
 
         <section class="howto" aria-labelledby="howto-title">
             <h2 id="howto-title">Как открыть инженерное меню и включить ADB</h2>
-            <ol class="howto-list">
+            <ol class="howto-list" role="list">
                 <li>
-                    <strong>Откройте инженерное меню.</strong> В штатном приложении «Телефон» (<code>蓝牙电话</code>) наберите полученный код, например <code>*#04173098#*</code>, и нажмите кнопку вызова. Откроется инженерное меню головного устройства (<code>Debug Menu</code>); интерфейс может быть на китайском языке.
+                    <strong>Откройте инженерное меню.</strong> В штатном приложении «Телефон» (<code lang="zh-CN">蓝牙电话</code>) наберите полученный код, например <code>*#04173098#*</code>, и нажмите кнопку вызова. Откроется инженерное меню головного устройства (<code lang="en">Debug Menu</code>); интерфейс может быть на китайском языке.
                     <p class="warn"><strong>Важно:</strong> не набирайте один и тот же код повторно, если он не подошёл. После 10 неверных вводов инженерное меню блокируется — помогает только сброс к заводским настройкам.</p>
                 </li>
                 <li>
-                    <strong>Переключите язык меню на английский.</strong> В разделе <code>设置/SET</code> откройте <code>语言设置 (Language Set)</code> и нажмите <code>English</code>. Переключится только язык инженерного меню.
+                    <strong>Переключите язык меню на английский.</strong> В разделе <code><span lang="zh-CN">设置</span>/<span lang="en">SET</span></code> откройте <code><span lang="zh-CN">语言设置</span> (<span lang="en">Language Set</span>)</code> и нажмите <code lang="en">English</code>. Переключится только язык инженерного меню.
                 </li>
                 <li>
-                    <strong>Включите ADB.</strong> Откройте пункт <code>Debug tool (调试工具)</code> и нажмите переключатель <code>Open ADB (打开ADB)</code>. В этом же пункте могут быть <code>Open USB (打开USB)</code> и <code>Memorize ADB (ADB记忆)</code>, а в окне авторизации — <code>Query authentication (认证查询)</code>. Состояния переключателей подписаны <code>开启</code> (включено) и <code>关闭</code> (выключено).
+                    <strong>Включите ADB.</strong> Откройте пункт <code><span lang="en">Debug tool</span> (<span lang="zh-CN">调试工具</span>)</code> и нажмите переключатель <code><span lang="en">Open ADB</span> (<span lang="zh-CN">打开ADB</span>)</code>. В этом же пункте могут быть <code><span lang="en">Open USB</span> (<span lang="zh-CN">打开USB</span>)</code> и <code><span lang="en">Memorize ADB</span> (<span lang="zh-CN">ADB记忆</span>)</code>, а в окне авторизации — <code><span lang="en">Query authentication</span> (<span lang="zh-CN">认证查询</span>)</code>. Состояния переключателей подписаны <code lang="zh-CN">开启</code> (включено) и <code lang="zh-CN">关闭</code> (выключено).
                 </li>
             </ol>
         </section>
@@ -359,10 +405,13 @@
             var result = document.getElementById('vin-result');
             var steps = document.getElementById('vin-steps');
             var copyBtn = document.getElementById('vin-copy');
+            var copyStatus = document.getElementById('copy-status');
+            var announceEl = document.getElementById('vin-announce');
             var copyTimer = null;
+            var announceTimer = null;
 
             function engineeringCode(raw, lastDigit) {
-                var clean = raw.replace(/[\s-]/g, '').toUpperCase();
+                var clean = raw.replace(/[\s\-\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]/g, '').toUpperCase();
                 if (clean.length < 6) {
                     return { error: 'Нужно минимум 6 символов' };
                 }
@@ -370,9 +419,10 @@
                 if (!/^[A-Z0-9]{6}$/.test(tail)) {
                     return { error: 'Последние 6 символов должны быть латинскими буквами или цифрами' };
                 }
+                var digit = lastDigit === '1' ? '1' : '0';
                 var rearranged = tail[0] + tail[3] + tail[2] + tail[5] + tail[1] + tail[4];
                 var withOne = rearranged.slice(0, 2) + '1' + rearranged.slice(2);
-                var withLast = withOne.slice(0, -2) + lastDigit + withOne.slice(-2);
+                var withLast = withOne.slice(0, -2) + digit + withOne.slice(-2);
                 var code = '*#' + withLast + '#*';
                 return {
                     code: code,
@@ -380,20 +430,29 @@
                 };
             }
 
-            function resetCopyButton() {
+            function resetCopyUi() {
                 clearTimeout(copyTimer);
                 copyBtn.textContent = 'Копировать';
+                copyStatus.textContent = '';
+            }
+
+            function announceResult(message) {
+                clearTimeout(announceTimer);
+                announceTimer = setTimeout(function () {
+                    announceEl.textContent = message;
+                }, 600);
             }
 
             function update() {
                 copyBtn.hidden = true;
-                resetCopyButton();
-                result.classList.remove('error');
+                resetCopyUi();
 
                 var value = input.value.trim();
                 if (!value) {
                     result.textContent = '';
+                    result.classList.remove('error');
                     steps.textContent = '';
+                    announceResult('');
                     return;
                 }
 
@@ -402,24 +461,49 @@
                     result.textContent = out.error;
                     result.classList.add('error');
                     steps.textContent = '';
+                    announceResult(out.error);
                     return;
                 }
 
                 result.textContent = out.code;
+                result.classList.remove('error');
                 steps.textContent = out.chain;
                 copyBtn.hidden = false;
+                announceResult(out.code);
             }
 
             function fallbackCopy(text) {
+                var active = document.activeElement;
                 var helper = document.createElement('textarea');
+                helper.className = 'copy-helper';
                 helper.value = text;
-                helper.setAttribute('readonly', '');
-                helper.style.position = 'fixed';
-                helper.style.top = '-1000px';
-                helper.style.opacity = '0';
+                helper.setAttribute('aria-hidden', 'true');
+                helper.setAttribute('tabindex', '-1');
+                helper.contentEditable = 'true';
+                helper.readOnly = false;
                 document.body.appendChild(helper);
-                helper.select();
-                helper.setSelectionRange(0, text.length);
+
+                try {
+                    helper.focus({ preventScroll: true });
+                } catch (error) {
+                    try {
+                        helper.focus();
+                    } catch (focusError) {}
+                }
+
+                var selection = window.getSelection ? window.getSelection() : null;
+                if (selection && document.createRange) {
+                    var range = document.createRange();
+                    range.selectNodeContents(helper);
+                    selection.removeAllRanges();
+                    selection.addRange(range);
+                } else if (helper.select) {
+                    helper.select();
+                }
+                try {
+                    helper.setSelectionRange(0, text.length);
+                } catch (error) {}
+
                 var ok = false;
                 try {
                     ok = document.execCommand('copy');
@@ -427,6 +511,18 @@
                     ok = false;
                 }
                 document.body.removeChild(helper);
+                if (selection) {
+                    selection.removeAllRanges();
+                }
+                if (active && active.focus && document.contains(active)) {
+                    try {
+                        active.focus({ preventScroll: true });
+                    } catch (error) {
+                        try {
+                            active.focus();
+                        } catch (restoreError) {}
+                    }
+                }
                 return ok;
             }
 
@@ -434,20 +530,29 @@
                 if (!window.getSelection || !document.createRange) {
                     return;
                 }
+                var selection = window.getSelection();
+                if (!selection) {
+                    return;
+                }
                 var range = document.createRange();
                 range.selectNodeContents(result);
-                var selection = window.getSelection();
                 selection.removeAllRanges();
                 selection.addRange(range);
             }
 
-            function showCopyStatus(ok) {
+            function showCopyStatus(ok, text) {
+                if (result.classList.contains('error') || result.textContent !== text) {
+                    return;
+                }
                 if (!ok) {
                     selectResultText();
                 }
                 copyBtn.textContent = ok ? 'Скопировано' : 'Не удалось скопировать';
+                copyStatus.textContent = ok
+                    ? 'Код скопирован в буфер обмена.'
+                    : 'Не удалось скопировать автоматически. Код выделен — скопируйте его вручную (на компьютере Ctrl+C).';
                 clearTimeout(copyTimer);
-                copyTimer = setTimeout(resetCopyButton, 2000);
+                copyTimer = setTimeout(resetCopyUi, 4000);
             }
 
             input.addEventListener('input', update);
@@ -465,12 +570,12 @@
                 }
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     navigator.clipboard.writeText(text).then(function () {
-                        showCopyStatus(true);
+                        showCopyStatus(true, text);
                     }, function () {
-                        showCopyStatus(fallbackCopy(text));
+                        showCopyStatus(fallbackCopy(text), text);
                     });
                 } else {
-                    showCopyStatus(fallbackCopy(text));
+                    showCopyStatus(fallbackCopy(text), text);
                 }
             });
         })();
