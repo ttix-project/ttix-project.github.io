@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TTIX — TTI Extensions</title>
-<meta name="description" content="Анонс TTIX. Планируем языковые пакеты и расширения для автомобильных систем TINNOVE. Первая модель для исследования — Changan Qiyuan Q05 EV.">
+<meta name="description" content="TTIX — проект расширений для мультимедийных систем TINNOVE. Перевод меню на русский и другие расширения на примере Changan Qiyuan Q05 EV.">
 <style>
 *{box-sizing:border-box}
 body{margin:auto;max-width:1220px;padding:0 6%;background:#101519;color:#f8f6ef;font:17px/1.5 system-ui,sans-serif}
@@ -33,7 +33,7 @@ h2{margin-top:64px;font-size:clamp(24px,3vw,34px);letter-spacing:-.03em}
 h2:first-of-type{margin-top:0}
 h2+p{margin:18px 0 24px;max-width:75ch}
 .case{border-left:3px solid #aeef77;padding:4px 0 4px 20px;margin-top:30px;max-width:74ch}
-.case strong{font:600 17px system-ui;letter-spacing:0;color:#f8f6ef}
+
 table{border-collapse:collapse;width:100%;text-align:left;font-size:16px}
 th,td{border-bottom:1px solid #36434a;padding:15px 16px 15px 0;vertical-align:top}
 td{color:#bdcad0}
@@ -62,7 +62,7 @@ article a{grid-template-columns:30px 1fr auto;gap:6px}article p{grid-row:2;grid-
 <div>
 <small>TTI EXTENSIONS · АНОНС</small>
 <h1>TTIX</h1>
-<p>Проектируем языковые пакеты, виджеты и инструменты для мультимедийных систем TINNOVE. Хотим дать водителю возможность выбирать функции по отдельности и заранее видеть, что подходит для его автомобиля.</p>
+<p>В TTIX мы проектируем расширения для мультимедийных систем TINNOVE. С их помощью можно будет перевести меню на русский или добавить на экран виджеты. Для первых испытаний выбрали Changan Qiyuan Q05 EV с головным устройством B216.</p>
 <a class="button" href="https://github.com/saksonovdev/ttix-docs/blob/main/docs/index.md">Открыть документацию ↗</a>
 </div>
 <aside aria-hidden="true">
@@ -85,22 +85,22 @@ article a{grid-template-columns:30px 1fr auto;gap:6px}article p{grid-row:2;grid-
 </aside>
 </section>
 <h2 id="components">Планируемые компоненты</h2>
-<p>Первым исследуем электромобиль Changan Qiyuan Q05 EV с головным устройством B216. Документация уже открыта. Совместимость с B216 ещё проверяем, готового выпуска для установки пока нет.</p>
+<p>За перевод меню отвечают два компонента. В языковом пакете хранятся русские названия пунктов меню, а движок ресурсов подставляет их в выбранные приложения. Виджеты и менеджер расширений можно будет установить отдельно.</p>
 <table aria-labelledby="components">
-<thead><tr><th>Компонент</th><th>Где работает</th><th>Задача</th></tr></thead>
+<thead><tr><th>Компонент</th><th>Где используется</th><th>Что делает</th></tr></thead>
 <tbody>
-<tr><th scope="row">TTIX Installer</th><td>Телефон с Android</td><td>Проверить совместимость, показать состав установки и передать выбранные пакеты в автомобиль.</td></tr>
-<tr><th scope="row">TTIX Manager</th><td>Головное устройство</td><td>Управлять расширениями, выбирать язык и проверять версии пакетов. Установка по желанию.</td></tr>
-<tr><th scope="row">Движок ресурсов</th><td>Головное устройство</td><td>Хранить языковые пакеты и применять переводы в выбранных приложениях.</td></tr>
-<tr><th scope="row">Виджеты</th><td>Головное устройство</td><td>Добавлять на экран отдельные функции по выбору водителя.</td></tr>
-<tr><th scope="row">Профили и адаптеры</th><td>Телефон и автомобиль</td><td>Определять доступные функции для конкретного устройства и версии прошивки.</td></tr>
-<tr><th scope="row">Каталог выпусков</th><td>Онлайн и офлайн</td><td>Сопоставлять версии компонентов, зависимости и требования к системе.</td></tr>
-<tr><th scope="row">TTIX Tools</th><td>Компьютер</td><td>Сравнивать версии системы и готовить обезличенные отчёты об устройстве.</td></tr>
-<tr><th scope="row">TTIX SDK</th><td>Среда разработки</td><td>Предоставлять приложениям общий способ проверки возможностей автомобиля.</td></tr>
-<tr><th scope="row">TTIX i18n</th><td>Среда сборки</td><td>Проверять переводы и собирать языковые пакеты для выпуска.</td></tr>
-<tr><th scope="row">TTIX Emu</th><td>Компьютер</td><td>Воспроизводить окружение головного устройства для испытаний без автомобиля.</td></tr>
+<tr><th scope="row">TTIX Installer</th><td>Телефон с Android</td><td>Показывает, какие пакеты подходят для вашей прошивки, и передаёт их на головное устройство.</td></tr>
+<tr><th scope="row">TTIX Manager</th><td>Головное устройство</td><td>Позволяет сменить язык и обновить расширения с экрана автомобиля.</td></tr>
+<tr><th scope="row">Движок ресурсов</th><td>Головное устройство</td><td>Хранит языковые пакеты и применяет выбранный перевод.</td></tr>
+<tr><th scope="row">Виджеты</th><td>Головное устройство</td><td>Выводят на экран информацию, которую выбрал водитель.</td></tr>
+<tr><th scope="row">Профили и адаптеры</th><td>Телефон и автомобиль</td><td>Профиль описывает устройство и прошивку. Адаптер связывает расширение с системой автомобиля.</td></tr>
+<tr><th scope="row">Каталог выпусков</th><td>Онлайн и офлайн</td><td>Указывает, какие версии пакетов работают вместе.</td></tr>
+<tr><th scope="row">TTIX Tools</th><td>Компьютер</td><td>Сравнивает версии системы и составляет отчёт без данных владельца и идентификаторов автомобиля.</td></tr>
+<tr><th scope="row">TTIX SDK</th><td>Среда разработки</td><td>Через SDK приложение узнаёт, какие функции поддерживает автомобиль.</td></tr>
+<tr><th scope="row">TTIX i18n</th><td>Среда сборки</td><td>Проверяет переводы и собирает из них языковые пакеты.</td></tr>
+<tr><th scope="row">TTIX Emu</th><td>Компьютер</td><td>Имитирует работу головного устройства, чтобы разработчики могли тестировать расширения без машины.</td></tr>
 </tbody></table>
-<p class="case"><strong>Например, для русского интерфейса</strong> планируем устанавливать движок ресурсов и пакет перевода. Менеджер и виджеты можно будет добавить отдельно. <a href="https://github.com/saksonovdev/ttix-docs/blob/main/docs/architecture/delivery.md">Схема поставки ↗</a></p>
+<p class="case"><a href="https://github.com/saksonovdev/ttix-docs/blob/main/docs/architecture/delivery.md">Как языковой пакет попадает с телефона в автомобиль ↗</a></p>
 <h2 id="names">Названия и сокращения</h2>
 <dl>
 <div><dt>TTIX</dt><dd><a href="https://github.com/saksonovdev/ttix-docs">TTI Extensions</a> — независимый проект расширений для автомобильных мультимедийных систем.</dd></div>
