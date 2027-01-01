@@ -1,26 +1,584 @@
 <!doctype html>
 <html lang="ru">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Вход в инженерное меню Changan Q05 — TTIX</title>
-<style>
-*{box-sizing:border-box}
-body{margin:auto;max-width:860px;padding:0 6% 60px;background:#101519;color:#f8f6ef;font:17px/1.6 system-ui,sans-serif}
-header{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid #36434a;margin-bottom:64px}
-strong{letter-spacing:-.05em;font-size:26px;color:#f8f6ef}
-span,a,small{color:#aeef77}
-a{text-underline-offset:4px}
-header a{text-decoration:none}
-a:focus-visible{outline:3px solid #ffbd68;outline-offset:4px}
-small{font:14px Consolas,monospace;letter-spacing:.08em}
-h1{font-size:clamp(32px,6vw,54px);line-height:1.12;letter-spacing:-.04em;margin:16px 0 32px}
-p{color:#bdcad0}
-</style>
-<header><a href="./index.html"><strong>TTI<span>X</span></strong></a><a href="./index.html">← На главную</a></header>
-<main>
-<small>CHANGAN QIYUAN Q05 EV · B216</small>
-<h1>Вход в инженерное меню</h1>
-<p>Инструкция для B216 пока не опубликована.</p>
-<a href="https://github.com/saksonovdev/ttix-docs/pull/2">Сведения о тестовом автомобиле ↗</a>
-</main>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-KaQsflr2UdZTrCagx7d6AoPTAkdgf1lWoXVricn6Ui8='; script-src 'sha256-nneWsV4FNDPyCERww59yVCTIpzVK8fBZxmFvIN9RbCw='; img-src data:; base-uri 'none'; form-action 'none'">
+    <meta name="description" content="Код инженерного меню Changan Nevo Q05: выберите комплектацию и укажите VIN или последние 6 символов.">
+    <title>Код инженерного меню Changan Nevo Q05 — TTIX</title>
+    <link rel="icon" href="data:,">
+    <style>
+        :root { color-scheme: dark; }
+        * { box-sizing: border-box; }
+
+        body {
+            margin: auto;
+            max-width: 860px;
+            padding: 0 6% 60px;
+            background: #101519;
+            color: #f8f6ef;
+            font: 17px/1.6 system-ui, sans-serif;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 20px 0;
+            border-bottom: 1px solid #36434a;
+            margin-bottom: 52px;
+        }
+
+        header a { color: #aeef77; text-decoration: none; }
+        header a:hover { color: #d1ffa9; }
+        header strong { font-size: 26px; letter-spacing: -.05em; color: #f8f6ef; }
+        header strong span { color: #aeef77; }
+
+        a { color: #aeef77; text-underline-offset: 4px; }
+        a:hover { color: #d1ffa9; }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 3px solid #ffbd68;
+            outline-offset: 3px;
+        }
+
+        .eyebrow {
+            display: block;
+            margin: 0;
+            color: #aeef77;
+            font: 14px/1.5 Consolas, monospace;
+            letter-spacing: .08em;
+        }
+
+        h1 {
+            font-size: clamp(30px, 6vw, 50px);
+            line-height: 1.1;
+            letter-spacing: -.04em;
+            margin: 14px 0 28px;
+        }
+
+        .howto h2,
+        .algo h2 {
+            margin: 0 0 16px;
+            font-size: clamp(20px, 3vw, 24px);
+            line-height: 1.25;
+            letter-spacing: -.02em;
+        }
+
+        .howto { margin-top: 36px; }
+
+        .howto-list {
+            display: grid;
+            gap: 12px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            counter-reset: step;
+        }
+
+        .howto-list > li {
+            position: relative;
+            margin: 0;
+            padding: 16px 18px 16px 56px;
+            background: #15221f;
+            border: 1px solid #2c4a3c;
+            border-left: 4px solid #aeef77;
+            border-radius: 8px;
+            color: #cfdde2;
+        }
+
+        .howto-list > li::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 18px;
+            top: 17px;
+            width: 24px;
+            height: 24px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #aeef77;
+            color: #101519;
+            font: 700 13px/1 Consolas, monospace;
+        }
+
+        .howto-list strong { color: #f8f6ef; font-weight: 600; }
+
+        .howto-list .warn {
+            margin: 10px 0 0;
+            padding-top: 10px;
+            border-top: 1px solid #2c4a3c;
+            color: #d6c7bf;
+            font-size: 15px;
+        }
+
+        .howto-list .warn strong { color: #ffbd68; }
+
+        code {
+            padding: 1px 5px;
+            border: 1px solid #2e3c42;
+            border-radius: 4px;
+            background: #0c1216;
+            color: #f8f6ef;
+            font-family: Consolas, monospace;
+            font-size: .88em;
+            overflow-wrap: anywhere;
+        }
+
+        .card {
+            background: #151e23;
+            border: 1px solid #36434a;
+            border-radius: 10px;
+            padding: 24px;
+        }
+
+        .card-lead { margin: 0 0 20px; color: #f8f6ef; }
+
+        .field { margin-bottom: 18px; }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #bdcad0;
+            font-size: 15px;
+        }
+
+        .form-control,
+        .form-select {
+            display: block;
+            width: 100%;
+            padding: 11px 14px;
+            background-color: #0d1317;
+            border: 1px solid #43535a;
+            border-radius: 6px;
+            color: #f8f6ef;
+            font: inherit;
+            line-height: 1.4;
+        }
+
+        .form-control {
+            font-family: Consolas, monospace;
+            font-size: 1.08rem;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+        }
+
+        .form-control::placeholder { color: #70828b; opacity: 1; }
+
+        .field-hint {
+            margin: 8px 0 0;
+            color: #9fb0b7;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .copy-helper {
+            position: fixed;
+            top: 0;
+            left: -9999px;
+            width: 2em;
+            height: 2em;
+            padding: 0;
+            border: 0;
+            outline: none;
+            font-size: 12pt;
+            opacity: 0;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .form-control:focus,
+        .form-select:focus { border-color: #aeef77; }
+
+        .form-select {
+            appearance: none;
+            padding-right: 40px;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23aeef77' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 14px 10px;
+            cursor: pointer;
+        }
+
+        .result-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            min-height: 3rem;
+            margin-top: 20px;
+        }
+
+        .result {
+            margin: 0;
+            font-family: Consolas, monospace;
+            font-size: clamp(1.35rem, 4.5vw, 1.75rem);
+            font-weight: 600;
+            line-height: 1.25;
+            color: #aeef77;
+            overflow-wrap: anywhere;
+            user-select: all;
+        }
+
+        .result.error {
+            color: #ffa294;
+            font-family: system-ui, sans-serif;
+            font-size: .95rem;
+            font-weight: 500;
+            user-select: auto;
+        }
+
+        .steps {
+            min-height: 1.5rem;
+            margin: 12px 0 0;
+            color: #8ea0a8;
+            font-family: Consolas, monospace;
+            font-size: .85rem;
+            line-height: 1.55;
+            overflow-wrap: anywhere;
+        }
+
+        .copy-status {
+            margin: 10px 0 0;
+            color: #cfdde2;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .copy-status:empty { margin: 0; }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            font: 600 15px/1.4 system-ui, sans-serif;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .btn-primary { background: #aeef77; border-color: #aeef77; color: #101519; }
+        .btn-primary:hover { background: #d1ffa9; border-color: #d1ffa9; }
+        .btn-primary:active { background: #95d45f; border-color: #95d45f; }
+        .btn[hidden] { display: none; }
+
+        .algo { margin-top: 28px; }
+
+        .algo p {
+            margin: 0 0 12px;
+            color: #cfdde2;
+            font-size: 16px;
+            line-height: 1.65;
+        }
+
+        .algo p:last-child { margin-bottom: 0; }
+
+        .noscript {
+            margin: 0 0 20px;
+            padding: 12px 16px;
+            background: #2a2118;
+            border: 1px solid #6b4e2a;
+            border-left: 4px solid #ffbd68;
+            border-radius: 8px;
+            color: #ffe3bd;
+            font-size: 15px;
+        }
+
+        .meta { margin: 24px 0 0; font-size: 15px; }
+
+        footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-top: 52px;
+            padding-top: 24px;
+            border-top: 1px solid #36434a;
+            color: #b5c3c9;
+            font-size: 15px;
+        }
+
+        footer a { color: #aeef77; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 560px) {
+            header { margin-bottom: 36px; }
+            .card { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="./index.html"><strong>TTI<span>X</span></strong></a>
+        <a href="./index.html">← На главную</a>
+    </header>
+
+    <main>
+        <small class="eyebrow">CHANGAN QIYUAN Q05 EV · B216</small>
+        <h1>Код инженерного меню Changan Nevo Q05</h1>
+
+        <noscript>
+            <p class="noscript">Для расчёта кода нужен включённый JavaScript.</p>
+        </noscript>
+
+        <div class="card">
+            <p class="card-lead">Выберите комплектацию и укажите VIN или последние 6 символов.</p>
+            <form id="vin-form">
+                <div class="field">
+                    <label class="form-label" for="vin-trim">Комплектация</label>
+                    <select id="vin-trim" class="form-select" name="trim">
+                        <option value="0" selected>Air</option>
+                        <option value="0">Pro</option>
+                        <option value="0">Max</option>
+                        <option value="0">Laser Ultra</option>
+                        <option value="1">Laser Intelligent Edition</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label class="form-label" for="vin-input">VIN или последние 6 символов</label>
+                    <input id="vin-input" class="form-control" name="vin" type="text" maxlength="64" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="097483" aria-describedby="vin-hint">
+                    <p id="vin-hint" class="field-hint">Можно вставить весь VIN — используются последние 6 символов. Пробелы и дефисы игнорируются, регистр не важен.</p>
+                </div>
+                <div class="result-row">
+                    <p id="vin-result" class="result"></p>
+                    <button id="vin-copy" class="btn btn-primary" type="button" hidden>Копировать</button>
+                </div>
+                <p id="vin-steps" class="steps"></p>
+                <p id="vin-announce" class="sr-only" role="status"></p>
+                <p id="copy-status" class="copy-status" role="status"></p>
+            </form>
+        </div>
+
+        <section class="howto" aria-labelledby="howto-title">
+            <h2 id="howto-title">Как открыть инженерное меню и включить ADB</h2>
+            <ol class="howto-list" role="list">
+                <li>
+                    <strong>Откройте инженерное меню.</strong> В штатном приложении «Телефон» (<code lang="zh-CN">蓝牙电话</code>) наберите полученный код, например <code>*#04173098#*</code>, и нажмите кнопку вызова. Откроется инженерное меню головного устройства (<code lang="en">Debug Menu</code>); интерфейс может быть на китайском языке.
+                    <p class="warn"><strong>Важно:</strong> не набирайте один и тот же код повторно, если он не подошёл. После 10 неверных вводов инженерное меню блокируется — помогает только сброс к заводским настройкам.</p>
+                </li>
+                <li>
+                    <strong>Переключите язык меню на английский.</strong> В разделе <code><span lang="zh-CN">设置</span>/<span lang="en">SET</span></code> откройте <code><span lang="zh-CN">语言设置</span> (<span lang="en">Language Set</span>)</code> и нажмите <code lang="en">English</code>. Переключится только язык инженерного меню.
+                </li>
+                <li>
+                    <strong>Включите ADB.</strong> Откройте пункт <code><span lang="en">Debug tool</span> (<span lang="zh-CN">调试工具</span>)</code> и нажмите переключатель <code><span lang="en">Open ADB</span> (<span lang="zh-CN">打开ADB</span>)</code>. В этом же пункте могут быть <code><span lang="en">Open USB</span> (<span lang="zh-CN">打开USB</span>)</code> и <code><span lang="en">Memorize ADB</span> (<span lang="zh-CN">ADB记忆</span>)</code>, а в окне авторизации — <code><span lang="en">Query authentication</span> (<span lang="zh-CN">认证查询</span>)</code>. Состояния переключателей подписаны <code lang="zh-CN">开启</code> (включено) и <code lang="zh-CN">关闭</code> (выключено).
+                </li>
+            </ol>
+        </section>
+
+        <section class="card algo" aria-labelledby="algo-title">
+            <h2 id="algo-title">Как вычисляется код</h2>
+            <p>Используются последние 6 символов VIN, обозначенные <code>a b c d e f</code>. Символы берутся в порядке <code>a d c f b e</code>, после второго символа добавляется <code>1</code>, перед последними двумя — <code>0</code> (для Laser Intelligent Edition — <code>1</code>). Результат обрамляется <code>*#</code> и <code>#*</code>.</p>
+            <p>Пример для Air / Pro / Max / Laser Ultra: <code>097483</code> → <code>047398</code> → <code>0417398</code> → <code>04173098</code> → <code>*#04173098#*</code></p>
+            <p>Пример для Laser Intelligent Edition: <code>097483</code> → <code>047398</code> → <code>0417398</code> → <code>04173198</code> → <code>*#04173198#*</code></p>
+        </section>
+
+        <p class="meta"><a href="https://github.com/saksonovdev/ttix-docs/blob/main/knowledge-base/firmware/2026-12-31-b216-stock.md">Сведения о тестовом автомобиле ↗</a></p>
+    </main>
+
+    <footer>
+        Независимый проект TTIX
+        <a href="https://github.com/ttix-project">GitHub ↗</a>
+    </footer>
+
+    <script>
+        (function () {
+            'use strict';
+
+            var input = document.getElementById('vin-input');
+            var trimSelect = document.getElementById('vin-trim');
+            var result = document.getElementById('vin-result');
+            var steps = document.getElementById('vin-steps');
+            var copyBtn = document.getElementById('vin-copy');
+            var copyStatus = document.getElementById('copy-status');
+            var announceEl = document.getElementById('vin-announce');
+            var copyTimer = null;
+            var announceTimer = null;
+
+            function engineeringCode(raw, lastDigit) {
+                var clean = raw.replace(/[\s\-\u058A\u05BE\u1400\u1806\u2010-\u2015\u2E17\u2E1A\u2E3A\u2E3B\u2E40\u2E5D\u2212\u301C\u3030\u30A0\uFE31\uFE32\uFE58\uFE63\uFF0D]/g, '').toUpperCase();
+                if (clean.length < 6) {
+                    return { error: 'Нужно минимум 6 символов' };
+                }
+                var tail = clean.slice(-6);
+                if (!/^[A-Z0-9]{6}$/.test(tail)) {
+                    return { error: 'Последние 6 символов должны быть латинскими буквами или цифрами' };
+                }
+                var digit = lastDigit === '1' ? '1' : '0';
+                var rearranged = tail[0] + tail[3] + tail[2] + tail[5] + tail[1] + tail[4];
+                var withOne = rearranged.slice(0, 2) + '1' + rearranged.slice(2);
+                var withLast = withOne.slice(0, -2) + digit + withOne.slice(-2);
+                var code = '*#' + withLast + '#*';
+                return {
+                    code: code,
+                    chain: tail + ' → ' + rearranged + ' → ' + withOne + ' → ' + withLast + ' → ' + code
+                };
+            }
+
+            function resetCopyUi() {
+                clearTimeout(copyTimer);
+                copyBtn.textContent = 'Копировать';
+                copyStatus.textContent = '';
+            }
+
+            function announceResult(message) {
+                clearTimeout(announceTimer);
+                announceTimer = setTimeout(function () {
+                    announceEl.textContent = message;
+                }, 600);
+            }
+
+            function update() {
+                copyBtn.hidden = true;
+                resetCopyUi();
+
+                var value = input.value.trim();
+                if (!value) {
+                    result.textContent = '';
+                    result.classList.remove('error');
+                    steps.textContent = '';
+                    announceResult('');
+                    return;
+                }
+
+                var out = engineeringCode(value, trimSelect.value);
+                if (out.error) {
+                    result.textContent = out.error;
+                    result.classList.add('error');
+                    steps.textContent = '';
+                    announceResult(out.error);
+                    return;
+                }
+
+                result.textContent = out.code;
+                result.classList.remove('error');
+                steps.textContent = out.chain;
+                copyBtn.hidden = false;
+                announceResult(out.code);
+            }
+
+            function fallbackCopy(text) {
+                var active = document.activeElement;
+                var helper = document.createElement('textarea');
+                helper.className = 'copy-helper';
+                helper.value = text;
+                helper.setAttribute('aria-hidden', 'true');
+                helper.setAttribute('tabindex', '-1');
+                helper.contentEditable = 'true';
+                helper.readOnly = false;
+                document.body.appendChild(helper);
+
+                try {
+                    helper.focus({ preventScroll: true });
+                } catch (error) {
+                    try {
+                        helper.focus();
+                    } catch (focusError) {}
+                }
+
+                var selection = window.getSelection ? window.getSelection() : null;
+                if (selection && document.createRange) {
+                    var range = document.createRange();
+                    range.selectNodeContents(helper);
+                    selection.removeAllRanges();
+                    selection.addRange(range);
+                } else if (helper.select) {
+                    helper.select();
+                }
+                try {
+                    helper.setSelectionRange(0, text.length);
+                } catch (error) {}
+
+                var ok = false;
+                try {
+                    ok = document.execCommand('copy');
+                } catch (error) {
+                    ok = false;
+                }
+                document.body.removeChild(helper);
+                if (selection) {
+                    selection.removeAllRanges();
+                }
+                if (active && active.focus && document.contains(active)) {
+                    try {
+                        active.focus({ preventScroll: true });
+                    } catch (error) {
+                        try {
+                            active.focus();
+                        } catch (restoreError) {}
+                    }
+                }
+                return ok;
+            }
+
+            function selectResultText() {
+                if (!window.getSelection || !document.createRange) {
+                    return;
+                }
+                var selection = window.getSelection();
+                if (!selection) {
+                    return;
+                }
+                var range = document.createRange();
+                range.selectNodeContents(result);
+                selection.removeAllRanges();
+                selection.addRange(range);
+            }
+
+            function showCopyStatus(ok, text) {
+                if (result.classList.contains('error') || result.textContent !== text) {
+                    return;
+                }
+                if (!ok) {
+                    selectResultText();
+                }
+                copyBtn.textContent = ok ? 'Скопировано' : 'Не удалось скопировать';
+                copyStatus.textContent = ok
+                    ? 'Код скопирован в буфер обмена.'
+                    : 'Не удалось скопировать автоматически. Код выделен — скопируйте его вручную (на компьютере Ctrl+C).';
+                clearTimeout(copyTimer);
+                copyTimer = setTimeout(resetCopyUi, 4000);
+            }
+
+            input.addEventListener('input', update);
+            trimSelect.addEventListener('change', update);
+
+            document.getElementById('vin-form').addEventListener('submit', function (event) {
+                event.preventDefault();
+                update();
+            });
+
+            copyBtn.addEventListener('click', function () {
+                var text = result.textContent;
+                if (result.classList.contains('error') || text.indexOf('*#') !== 0) {
+                    return;
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(function () {
+                        showCopyStatus(true, text);
+                    }, function () {
+                        showCopyStatus(fallbackCopy(text), text);
+                    });
+                } else {
+                    showCopyStatus(fallbackCopy(text), text);
+                }
+            });
+        })();
+    </script>
+</body>
 </html>
