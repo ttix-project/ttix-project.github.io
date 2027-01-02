@@ -2,8 +2,8 @@
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TTIX — TTI Extensions</title>
-<meta name="description" content="TTIX — проект расширений для мультимедийных систем TINNOVE. Перевод меню на русский и другие расширения на примере Changan Qiyuan Q05 EV.">
+<title>TTiX — TTi Extensions</title>
+<meta name="description" content="TTiX — проект расширений для мультимедийных систем TINNOVE. Перевод меню на русский и другие расширения на примере Changan Qiyuan Q05 EV.">
 <style>
 *{box-sizing:border-box}
 body{margin:auto;max-width:1220px;padding:0 6%;background:#101519;color:#f8f6ef;font:17px/1.5 system-ui,sans-serif}
@@ -69,7 +69,7 @@ nav{width:100%;justify-content:space-between}
 }
 </style>
 <header>
-<strong>TTI<span>X</span></strong>
+<strong>TTi<span>X</span></strong>
 <nav aria-label="Основная навигация">
 <a href="#components">Компоненты</a>
 <a href="#names">Термины</a>
@@ -97,9 +97,9 @@ document.addEventListener('keydown', event => {
 <main>
 <section>
 <div>
-<small>TTI EXTENSIONS · АНОНС</small>
-<h1>TTIX</h1>
-<p>В TTIX мы проектируем расширения для мультимедийных систем TINNOVE. С их помощью можно будет перевести меню на русский или добавить на экран виджеты. Для первых испытаний выбрали Changan Qiyuan Q05 EV с головным устройством B216.</p>
+<small>TTi EXTENSIONS · АНОНС</small>
+<h1>TTiX</h1>
+<p>В TTiX мы проектируем расширения для мультимедийных систем TINNOVE. С их помощью можно будет перевести меню на русский или добавить на экран виджеты. Для первых испытаний выбрали Changan Qiyuan Q05 EV с головным устройством B216.</p>
 <a class="button" href="https://github.com/saksonovdev/ttix-docs/blob/main/docs/index.md">Открыть документацию ↗</a>
 </div>
 <aside aria-hidden="true">
@@ -126,22 +126,22 @@ document.addEventListener('keydown', event => {
 <table aria-labelledby="components">
 <thead><tr><th>Компонент</th><th>Где используется</th><th>Что делает</th></tr></thead>
 <tbody>
-<tr><th scope="row">TTIX Installer</th><td>Телефон с Android</td><td>Показывает, какие пакеты подходят для вашей прошивки, и передаёт их на головное устройство.</td></tr>
-<tr><th scope="row">TTIX Manager</th><td>Головное устройство</td><td>Позволяет сменить язык и обновить расширения с экрана автомобиля.</td></tr>
+<tr><th scope="row">TTiX Installer</th><td>Телефон с Android</td><td>Показывает, какие пакеты подходят для вашей прошивки, и передаёт их на головное устройство.</td></tr>
+<tr><th scope="row">TTiX Manager</th><td>Головное устройство</td><td>Позволяет сменить язык и обновить расширения с экрана автомобиля.</td></tr>
 <tr><th scope="row">Движок ресурсов</th><td>Головное устройство</td><td>Хранит языковые пакеты и применяет выбранный перевод.</td></tr>
 <tr><th scope="row">Виджеты</th><td>Головное устройство</td><td>Выводят на экран информацию, которую выбрал водитель.</td></tr>
 <tr><th scope="row">Профили и адаптеры</th><td>Телефон и автомобиль</td><td>Профиль описывает устройство и прошивку. Адаптер связывает расширение с системой автомобиля.</td></tr>
 <tr><th scope="row">Каталог выпусков</th><td>Онлайн и офлайн</td><td>Указывает, какие версии пакетов работают вместе.</td></tr>
-<tr><th scope="row">TTIX Tools</th><td>Компьютер</td><td>Сравнивает версии системы и составляет отчёт без данных владельца и идентификаторов автомобиля.</td></tr>
-<tr><th scope="row">TTIX SDK</th><td>Среда разработки</td><td>Через SDK приложение узнаёт, какие функции поддерживает автомобиль.</td></tr>
-<tr><th scope="row">TTIX i18n</th><td>Среда сборки</td><td>Проверяет переводы и собирает из них языковые пакеты.</td></tr>
-<tr><th scope="row">TTIX Emu</th><td>Компьютер</td><td>Имитирует работу головного устройства, чтобы разработчики могли тестировать расширения без машины.</td></tr>
+<tr><th scope="row">TTiX Tools</th><td>Компьютер</td><td>Сравнивает версии системы и составляет отчёт без данных владельца и идентификаторов автомобиля.</td></tr>
+<tr><th scope="row">TTiX SDK</th><td>Среда разработки</td><td>Через SDK приложение узнаёт, какие функции поддерживает автомобиль.</td></tr>
+<tr><th scope="row">TTiX i18n</th><td>Среда сборки</td><td>Проверяет переводы и собирает из них языковые пакеты.</td></tr>
+<tr><th scope="row">TTiX Emu</th><td>Компьютер</td><td>Имитирует работу головного устройства, чтобы разработчики могли тестировать расширения без машины.</td></tr>
 </tbody></table>
 <p class="case"><a href="https://github.com/saksonovdev/ttix-docs/blob/main/docs/architecture/delivery.md">Как языковой пакет попадает с телефона в автомобиль ↗</a></p>
 <h2 id="names">Названия и сокращения</h2>
 <dl>
-<div><dt>TTIX</dt><dd><a href="https://github.com/saksonovdev/ttix-docs">TTI Extensions</a> — независимый проект расширений для автомобильных мультимедийных систем.</dd></div>
-<div><dt>TTi</dt><dd><a href="https://www.tinnove.com.cn/">TINNOVE &amp; TAI Inside</a> — семейство продуктов TINNOVE. В названии TTIX используется написание TTI.</dd></div>
+<div><dt>TTiX</dt><dd><a href="https://github.com/saksonovdev/ttix-docs">TTi Extensions</a> — независимый проект расширений для автомобильных мультимедийных систем.</dd></div>
+<div><dt>TTi</dt><dd><a href="https://www.tinnove.com.cn/">TINNOVE &amp; TAI Inside</a> — семейство продуктов TINNOVE.</dd></div>
 <div><dt>TAI</dt><dd><a href="https://www.autohome.com.cn/news/201907/938541.html">Tencent Auto Intelligence</a> — автомобильная платформа Tencent.</dd></div>
 <div><dt>TINNOVE</dt><dd>Бренд компании <a href="https://www.tinnove.com.cn/">梧桐科技</a>, основанной Tencent и Changan.</dd></div>
 <div><dt>SDK</dt><dd>Software Development Kit — набор инструментов и библиотек для разработчиков.</dd></div>
@@ -151,8 +151,8 @@ document.addEventListener('keydown', event => {
 </dl>
 <h2>Материалы проекта</h2>
 <article><a href="https://github.com/saksonovdev/ttix-docs/blob/main/docs/profiles/b216.md"><b>01</b><span>Профиль B216</span><p>Характеристики и открытые вопросы</p>↗</a></article>
-<article><a href="https://github.com/saksonovdev/ttix-docs/blob/main/docs/architecture/overview.md"><b>02</b><span>Архитектура</span><p>Как устроены компоненты TTIX</p>↗</a></article>
-<article><a href="https://github.com/saksonovdev/ttix-docs/blob/main/docs/development/ttix-emu.md"><b>03</b><span>TTIX Emu</span><p>План проверки расширений в эмуляторе</p>↗</a></article>
+<article><a href="https://github.com/saksonovdev/ttix-docs/blob/main/docs/architecture/overview.md"><b>02</b><span>Архитектура</span><p>Как устроены компоненты TTiX</p>↗</a></article>
+<article><a href="https://github.com/saksonovdev/ttix-docs/blob/main/docs/development/ttix-emu.md"><b>03</b><span>TTiX Emu</span><p>План проверки расширений в эмуляторе</p>↗</a></article>
 </main>
-<footer>Независимый проект TTIX<a href="https://github.com/saksonovdev/ttix-docs/blob/main/CONTRIBUTING.md">Как участвовать ↗</a></footer>
+<footer>Независимый проект TTiX<a href="https://github.com/saksonovdev/ttix-docs/blob/main/CONTRIBUTING.md">Как участвовать ↗</a></footer>
 </html>
